@@ -74,7 +74,9 @@ jobs:
               {"id":"circle","group":"a16_tier3","android":"16","sf_subdir":"AOSP-Android16","title":"Project CiRCLE 1.2 GAPPS","tag_prefix":"circle-1.2","zip_prefix":"ProjectCiRCLE-1.2-GAPPS-A16","version":"1.2-20260816","url":"https://github.com/Doze-off/Project-CiRCLE_gsi/releases/download/2026-08-16/ProjectCiRCLE-1.2-GSI_treble_arm64-ab-GAPPS-20260816.img.xz"},
               # Tier 4 Android 15/16/17 Community & Reference AOSP ROMs (8)
               {"id":"restlessos","group":"tier4","android":"17","sf_subdir":"AOSP-Android17","title":"RestlessOS 17.0","tag_prefix":"restlessos-17.0","zip_prefix":"RestlessOS-17.0-A17","version":"17.0-20261102","url":"https://github.com/cawilliamson/treble_restlessos/releases/download/17.0.0-202611021750/RestlessOS-arm64-ab-17.0.0-202611021750.img.xz"},
-              {"id":"bestgsi","group":"tier4","android":"17","sf_subdir":"AOSP-Android17","title":"BestGSI 17 QPR0 (VNDK31+)","tag_prefix":"bestgsi-17.0","zip_prefix":"BestGSI-17-VNDK31-A17","version":"17.0-20261121","url":"https://github.com/amintum/BestGSI/releases/download/17QPR0/BestGSI_vndk31plus_Arm64_AB.img.xz"},
+              {"id":"bestgsi","group":"tier4","android":"17","sf_subdir":"AOSP-Android17","title":"BestGSI 17.0","tag_prefix":"bestgsi-17.0","zip_prefix":"BestGSI-17.0-A17","version":"17.0-20261225","url":"https://github.com/amintum/BestGSI/releases/download/17_0/BestGSI_17.0_ARM64_AB.img.xz"},
+              {"id":"pureaosp17","group":"tier4","android":"17","sf_subdir":"AOSP-Android17","title":"Pure AOSP 17.0 Vanilla","tag_prefix":"pureaosp-17.0","zip_prefix":"PureAOSP-17.0-Vanilla-A17","version":"17.0-20261224","url":"https://github.com/cawilliamson/treble_aosp/releases/download/17.0.0-202612241758/AOSP-arm64-ab-17.0.0-202612241758.img.xz"},
+              {"id":"veliqenos","group":"tier4","android":"17","sf_subdir":"AOSP-Android17","title":"VELIQEN OS 17 (microG + Linux)","tag_prefix":"veliqenos-17.0","zip_prefix":"VELIQEN-OS-17-A17","version":"17.0-20261225","url":"https://github.com/eyzner/VELIQEN-OS/releases/download/release-26-12-25/VELIQEN-26-12-25-EXT4-ARM64.zip"},
               {"id":"mikuui","group":"tier4","android":"16","sf_subdir":"AOSP-Android16","title":"Miku UI 16 GAPPS","tag_prefix":"mikuui-16.0","zip_prefix":"MikuUI-16-GAPPS-A16","version":"16.0-20260921","url":"https://github.com/hhsbjbsj/Miku-GSI/releases/download/v2026.09.21/miku_ui_gapps_arm64_ab_treble_fixed.img.zip"},
               {"id":"poncesaosp","group":"tier4","android":"16","sf_subdir":"AOSP-Android16","title":"Pure AOSP 16.0 GAPPS (Ponces)","tag_prefix":"aosp-ponces-16.0","zip_prefix":"PureAOSP-16.0-GAPPS-A16","version":"16.0-20250625","url":"https://github.com/ponces/treble_aosp/releases/download/v2025.06.25/aosp-arm64-ab-gapps-16.0-20250625.img.xz"},
               {"id":"trebledroid","group":"tier4","android":"16","sf_subdir":"AOSP-Android16","title":"TrebleDroid Pure AOSP 16 Vanilla","tag_prefix":"trebledroid-16.0","zip_prefix":"TrebleDroid-16.0-Vanilla-A16","version":"16.0-20250617","url":"https://github.com/TrebleDroid/treble_experimentations/releases/download/ci-20250617/system-td-arm64-vanilla.img.xz"},
@@ -157,11 +159,17 @@ jobs:
               unzip -o "$WORK_DIR/rom.zip" -d "$WORK_DIR/unzipped"
               rm -f "$WORK_DIR/rom.zip"
               IMG_FOUND=$(find "$WORK_DIR/unzipped" -type f -name '*.img' | head -n 1)
-              if [ -z "$IMG_FOUND" ]; then
-                echo "::error::No .img found inside downloaded zip!"
-                exit 1
+              if [ -n "$IMG_FOUND" ]; then
+                mv "$IMG_FOUND" "$WORK_DIR/system.img"
+              else
+                XZ_FOUND=$(find "$WORK_DIR/unzipped" -type f -name '*.img.xz' | head -n 1)
+                if [ -z "$XZ_FOUND" ]; then
+                  echo "::error::No .img or .img.xz found inside downloaded zip!"
+                  find "$WORK_DIR/unzipped" -maxdepth 3
+                  exit 1
+                fi
+                xz -dc -T0 "$XZ_FOUND" > "$WORK_DIR/system.img"
               fi
-              mv "$IMG_FOUND" "$WORK_DIR/system.img"
               rm -rf "$WORK_DIR/unzipped"
               ;;
             *.gz)
