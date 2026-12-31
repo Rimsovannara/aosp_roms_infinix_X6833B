@@ -1,16 +1,16 @@
 # AOSP Custom ROMs Hub — Infinix Note 30 (`X6833B`)
 
-**30 ROMs** · **Android 15 / 16 / 17** · **Revision `r7`** · **Single Flashable ZIPs** · **No Root**
+**32 ROMs** · **Android 15 / 16 / 17** · **Revision `r7`–`r8`** · **Single Flashable ZIPs** · **No Root**
 
-[![SourceForge Hub](https://img.shields.io/badge/SourceForge-All%2030%20ROMs%20(r7)-FF6600?style=for-the-badge&logo=sourceforge&logoColor=white)](https://sourceforge.net/projects/infinix-x6833b-roms/files/)
-[![Releases](https://img.shields.io/badge/GitHub-30%20Releases-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases)
+[![SourceForge Hub](https://img.shields.io/badge/SourceForge-All%2032%20ROMs%20(r7%E2%80%93r8)-FF6600?style=for-the-badge&logo=sourceforge&logoColor=white)](https://sourceforge.net/projects/infinix-x6833b-roms/files/)
+[![Releases](https://img.shields.io/badge/GitHub-32%20Releases-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases)
 
-All 30 builds are patched specifically for **Infinix Note 30 (`X6833B` / Helio G99 `MT6789`)** with Linux `5.10` kernel fixes, **true `120 Hz` (`8.33 ms`) pacing**, **blur-off pure HWC composition**, 12-bit IPS LCD backlight, Dual-SIM 4G LTE RIL, and NXP HIDL 1.2 NFC fix baked in.
+All 32 builds are patched specifically for **Infinix Note 30 (`X6833B` / Helio G99 `MT6789`)** with Linux `5.10` kernel fixes, **true `120 Hz` (`8.33 ms`) pacing**, **blur-off pure HWC composition**, 12-bit IPS LCD backlight, Dual-SIM 4G LTE RIL, and NXP HIDL 1.2 NFC fix baked in.
 
 <details>
 <summary>Jump to section</summary>
 
-- [Android 17 ROMs (10)](#android-17-10-roms)
+- [Android 17 ROMs (12)](#android-17-12-roms)
 - [Android 16 ROMs (19)](#android-16-19-roms)
 - [Android 15 ROM (1)](#android-15-1-rom)
 - [4-Step Install Guide](#4-step-install-guide)
@@ -23,9 +23,9 @@ All 30 builds are patched specifically for **Infinix Note 30 (`X6833B` / Helio G
 
 ---
 
-## Android 17 (10 ROMs)
+## Android 17 (12 ROMs)
 
-| ROM | Download (`r7`) |
+| ROM | Download (`r7`/`r8`) |
 | :--- | :---: |
 | **Evolution X 12.4** ✅<br>GAPPS · `1.95 GiB` · 77s boot | [**ZIP**](https://sourceforge.net/projects/infinix-x6833b-roms/files/AOSP-Android17/EvolutionX-12.4-GAPPS-A17-12.4-20261201-X6833B-r7.zip/download) · [GH](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases/tag/evox-12.4-r7) |
 | **crDroid 13.1** ✅<br>GAPPS · `1.63 GiB` · 56s boot | [**ZIP**](https://sourceforge.net/projects/infinix-x6833b-roms/files/AOSP-Android17/crDroid-13.1-GAPPS-A17-13.1-20261202-X6833B-r7.zip/download) · [GH](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases/tag/crdroid-13.1-r7) |
@@ -36,7 +36,9 @@ All 30 builds are patched specifically for **Infinix Note 30 (`X6833B` / Helio G
 | **Mist-OS 5.2**<br>GAPPS · `2.19 GiB` | [**ZIP**](https://sourceforge.net/projects/infinix-x6833b-roms/files/AOSP-Android17/MistOS-5.2-GAPPS-A17-5.2-20261201-X6833B-r7.zip/download) · [GH](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases/tag/mistos-5.2-r7) |
 | **LineageOS 24.0**<br>Vanilla · `1.42 GiB` | [**ZIP**](https://sourceforge.net/projects/infinix-x6833b-roms/files/AOSP-Android17/LineageOS-24.0-Vanilla-A17-24.0-20261210-X6833B-r7.zip/download) · [GH](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases/tag/lineage-24.0-r7) |
 | **RestlessOS 17.0**<br>Vanilla · `1.25 GiB` | [**ZIP**](https://sourceforge.net/projects/infinix-x6833b-roms/files/AOSP-Android17/RestlessOS-17.0-A17-17.0-20261102-X6833B-r7.zip/download) · [GH](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases/tag/restlessos-17.0-r7) |
-| **BestGSI 17 QPR0 (VNDK31+)**<br>Zero-Bloat · `0.88 GiB` | [**ZIP**](https://sourceforge.net/projects/infinix-x6833b-roms/files/AOSP-Android17/BestGSI-17-VNDK31-A17-17.0-20261121-X6833B-r7.zip/download) · [GH](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases/tag/bestgsi-17.0-r7) |
+| **BestGSI 17.0** 🆕 (`r8`)<br>Compiled from source · `1.18 GiB` | [**ZIP**](https://sourceforge.net/projects/infinix-x6833b-roms/files/AOSP-Android17/BestGSI-17.0-A17-17.0-20261225-X6833B-r8.zip/download) · [GH](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases/tag/bestgsi-17.0-r8) |
+| **Pure AOSP 17.0** 🆕 (`r8`)<br>Vanilla (`android-17.0.0_r2`) · `1.21 GiB` | [**ZIP**](https://sourceforge.net/projects/infinix-x6833b-roms/files/AOSP-Android17/PureAOSP-17.0-Vanilla-A17-17.0-20261224-X6833B-r8.zip/download) · [GH](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases/tag/pureaosp-17.0-r8) |
+| **VELIQEN OS 17** 🆕 (`r8`)<br>microG + Arch Linux ARM · `1.76 GiB` | [**ZIP**](https://sourceforge.net/projects/infinix-x6833b-roms/files/AOSP-Android17/VELIQEN-OS-17-A17-17.0-20261225-X6833B-r8.zip/download) · [GH](https://github.com/Rimsovannara/aosp_roms_infinix_X6833B/releases/tag/veliqenos-17.0-r8) |
 
 ---
 
